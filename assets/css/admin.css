@@ -1,0 +1,94 @@
+/* Property section container */
+.property-section {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr); /* 7 inputs in one row */
+  gap: 15px 20px;
+  margin-bottom: 20px;
+  padding: 15px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: #fafafa;
+  box-sizing: border-box;
+}
+
+/* Headings across full row */
+.property-section h3 {
+  grid-column: 1 / -1; /* full width */
+  font-size: 16px;
+  margin: 15px 0 10px;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 4px;
+  color: #444;
+}
+
+/* Form row wrapper */
+.property-section .form-row {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Label */
+.property-section label {
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 4px;
+  font-size: 13px;
+}
+
+/* Inputs + selects */
+.property-section input,
+.property-section select {
+  width: 100%;
+  padding: 6px 10px;
+  border: 1px solid #ccd0d4;
+  border-radius: 4px;
+  background: #fff;
+  font-size: 14px;
+  line-height: 1.4;
+  box-sizing: border-box;
+}
+
+/* Hover + focus */
+.property-section input:hover,
+.property-section select:hover {
+  border-color: #999;
+}
+.property-section input:focus,
+.property-section select:focus {
+  border-color: #007cba; /* WP blue */
+  outline: none;
+  box-shadow: 0 0 0 1px #007cba;
+}
+
+/* Responsive: stack on small screens */
+@media (max-width: 1024px) {
+  .property-section {
+    grid-template-columns: repeat(2, 1fr); /* tablet = 2 columns */
+  }
+}
+@media (max-width: 600px) {
+  .property-section {
+    grid-template-columns: 1fr; /* mobile = 1 column */
+  }
+}
+
+ #copy-btn {
+    margin-left: 10px;
+    padding: 5px 10px;
+    background: #2563eb; /* blue */
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  #copy-btn:hover {
+    background: #1d4ed8;
+  }
+  code {
+    background: #f3f4f6;
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+
+
+  

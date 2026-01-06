@@ -1,0 +1,109 @@
+/* EMI Calculator Wrapper */
+.emi-calculator {
+    color: #fff;
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+/* Title */
+.emi-calculator-title {
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+h2.emi-calculator-title {
+    color: #fff;
+}
+
+/* Form layout */
+.emi-form {
+    display: grid;
+    gap: 15px;
+}
+
+.emi-field label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.emi-field input,
+.emi-field select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: #fff;
+}
+
+/* Tenure years & months side by side */
+.emi-tenure {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+/* Submit button */
+.emi-submit {
+    background: #0073aa;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.emi-submit:hover {
+    background: #005f8d;
+}
+
+/* Results */
+.emi-result {
+    margin-top: 20px;
+    padding: 15px;
+    background: #353535;
+    border-radius: 4px;
+    display: none;
+}
+
+.emi-result h3 {
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+.emi-result p {
+    color: #fff;
+    margin: 4px 0;
+}
+
+/* Chart */
+.emi-chart-container {
+    margin-top: 20px;
+    display: none;
+    text-align: center;
+}
+
+#calc-type {
+    background-color: #1f1f1f;
+    /* dark bg */
+    color: #fff;
+    /* text color */
+    padding: 10px;
+    border: 1px solid #444;
+    border-radius: 6px;
+    appearance: none;
+    /* removes default arrow style */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+}
+
+#calc-type option {
+    background-color: #1f1f1f;
+    /* option background */
+    color: #fff;
+}
