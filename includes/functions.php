@@ -1,4 +1,7 @@
 <?php
+if (!defined('ABSPATH')) {
+    exit;
+}
 define('REM_PLUGIN_URL', plugin_dir_url(__DIR__));
 // Add options page for Real Estate Manager
 
@@ -18,96 +21,99 @@ function rem_render_options_page()
 {
     ?>
     <div class="wrap">
-        <h1>
-            <?php esc_html_e('Real Estate Manager Settings', 'real-estate-manager'); ?>
-        </h1>
-        <form method="post" action="options.php">
-            <?php
-            settings_fields('rem_options_group');
-            do_settings_sections('rem_options_group');
-            ?>
-            <table class="form-table">
-                <tr valign="top">
-                    <th scope="row"><?php echo esc_html_e('Rent Label', 'real-estate-manager'); ?></th>
-                    <td><input type="text" name="rem_rent_label"
-                            value="<?php echo esc_attr(get_option('rem_rent_label', 'For Rent')); ?>" /></td>
-                </tr>
-                <tr valign="top">
-                    <th scope="row"><?php echo esc_html_e('Sale Label', 'real-estate-manager'); ?></th>
-                    <td><input type="text" name="rem_sale_label"
-                            value="<?php echo esc_attr(get_option('rem_sale_label', 'For Sale')); ?>" /></td>
-                </tr>
-                <tr valign="top">
-                    <th scope="row"><?php echo esc_html_e('Sold Label', 'real-estate-manager'); ?></th>
-                    <td><input type="text" name="rem_sold_label"
-                            value="<?php echo esc_attr(get_option('rem_sold_label', 'Sold')); ?>" /></td>
-                </tr>
-                <tr valign="top">
-                    <th scope="row"><?php echo esc_html_e('Featured Label', 'real-estate-manager'); ?></th>
-                    <td><input type="text" name="rem_featured_label"
-                            value="<?php echo esc_attr(get_option('rem_featured_label', '⭐ Featured')); ?>" /></td>
-                </tr>
-                <tr valign="top">
-                    <th scope="row"><?php echo esc_html_e('New Launch Label', 'real-estate-manager'); ?></th>
-                    <td><input type="text" name="rem_new_launch_label"
-                            value="<?php echo esc_attr(get_option('rem_new_launch_label', 'New Launch')); ?>" /></td>
-                </tr>
-                <tr valign="top">
-                    <th scope="row"><?php echo esc_html_e('New Launch Days', 'real-estate-manager'); ?></th>
-                    <td>
-                        <?php
-                        $new_launch_days = intval(get_option('rem_new_launch_days')); ?>
-                        <input type="number" name="rem_new_launch_days" id="rem_new_launch_days"
-                            value="<?php echo $new_launch_days; ?>" />
-                    </td>
-                </tr>
-                <tr valign="top">
-                    <th scope="row"><?php echo esc_html_e('Label Color', 'real-estate-manager'); ?></th>
-                    <td>
-                        <?php $label_color = get_option('rem_label_color', '#ff0000'); ?>
-                        <input type="text" name="rem_label_color" value="<?php echo esc_attr($label_color); ?>"
-                            class="rem-color-field" />
-                    </td>
-                </tr>
+        <div class="rem-settings-wrapper">
+            <h1>
+                <?php esc_html_e('Real Estate Manager Settings', 'real-estate-manager'); ?>
+            </h1>
+            <?php settings_errors(); ?>
+            <form method="post" action="options.php">
+                <?php
+                settings_fields('rem_options_group');
+                do_settings_sections('rem_options_group');
+                ?>
+                <table class="form-table">
+                    <tr valign="top">
+                        <th scope="row"><?php echo esc_html_e('Rent Label', 'real-estate-manager'); ?></th>
+                        <td><input type="text" name="rem_rent_label"
+                                value="<?php echo esc_attr(get_option('rem_rent_label', 'For Rent')); ?>" /></td>
+                    </tr>
+                    <tr valign="top">
+                        <th scope="row"><?php echo esc_html_e('Sale Label', 'real-estate-manager'); ?></th>
+                        <td><input type="text" name="rem_sale_label"
+                                value="<?php echo esc_attr(get_option('rem_sale_label', 'For Sale')); ?>" /></td>
+                    </tr>
+                    <tr valign="top">
+                        <th scope="row"><?php echo esc_html_e('Sold Label', 'real-estate-manager'); ?></th>
+                        <td><input type="text" name="rem_sold_label"
+                                value="<?php echo esc_attr(get_option('rem_sold_label', 'Sold')); ?>" /></td>
+                    </tr>
+                    <tr valign="top">
+                        <th scope="row"><?php echo esc_html_e('Featured Label', 'real-estate-manager'); ?></th>
+                        <td><input type="text" name="rem_featured_label"
+                                value="<?php echo esc_attr(get_option('rem_featured_label', '⭐ Featured')); ?>" /></td>
+                    </tr>
+                    <tr valign="top">
+                        <th scope="row"><?php echo esc_html_e('New Launch Label', 'real-estate-manager'); ?></th>
+                        <td><input type="text" name="rem_new_launch_label"
+                                value="<?php echo esc_attr(get_option('rem_new_launch_label', 'New Launch')); ?>" /></td>
+                    </tr>
+                    <tr valign="top">
+                        <th scope="row"><?php echo esc_html_e('New Launch Days', 'real-estate-manager'); ?></th>
+                        <td>
+                            <?php
+                            $new_launch_days = intval(get_option('rem_new_launch_days')); ?>
+                            <input type="number" name="rem_new_launch_days" id="rem_new_launch_days"
+                                value="<?php echo esc_attr($new_launch_days); ?>" />
+                        </td>
+                    </tr>
+                    <tr valign="top">
+                        <th scope="row"><?php echo esc_html_e('Label Color', 'real-estate-manager'); ?></th>
+                        <td>
+                            <?php $label_color = get_option('rem_label_color', '#ff0000'); ?>
+                            <input type="text" name="rem_label_color" value="<?php echo esc_attr($label_color); ?>"
+                                class="rem-color-field" />
+                        </td>
+                    </tr>
 
-                <tr valign="top">
-                    <th scope="row"><?php echo esc_html_e('Label Display Locations', 'real-estate-manager'); ?></th>
-                    <td>
-                        <?php
-                        $locations = (array) get_option('rem_display_locations', []);
-                        ?>
-                        <label>
-                            <input type="checkbox" name="rem_display_locations[]" value="home" <?php checked(in_array('home', $locations)); ?> />
-                            <?php echo esc_html_e('Home Page', 'real-estate-manager'); ?>
-                        </label><br>
-                        <label>
-                            <input type="checkbox" name="rem_display_locations[]" value="single" <?php checked(in_array('single', $locations)); ?> />
-                            <?php echo esc_html_e('Single Page', 'real-estate-manager'); ?>
-                        </label>
-                    </td>
-                </tr>
+                    <tr valign="top">
+                        <th scope="row"><?php echo esc_html_e('Label Display Locations', 'real-estate-manager'); ?></th>
+                        <td>
+                            <?php
+                            $locations = (array) get_option('rem_display_locations', []);
+                            ?>
+                            <label>
+                                <input type="checkbox" name="rem_display_locations[]" value="home" <?php checked(in_array('home', $locations)); ?> />
+                                <?php echo esc_html_e('Home Page', 'real-estate-manager'); ?>
+                            </label><br>
+                            <label>
+                                <input type="checkbox" name="rem_display_locations[]" value="single" <?php checked(in_array('single', $locations)); ?> />
+                                <?php echo esc_html_e('Single Page', 'real-estate-manager'); ?>
+                            </label>
+                        </td>
+                    </tr>
 
-                <tr valign="top">
-                    <th scope="row"><?php echo esc_html_e('Default Layout', 'real-estate-manager'); ?></th>
-                    <td>
-                        <?php
-                        $default_layout = get_option('rem_default_single_page', 'no'); // default "no"
-                        ?>
-                        <label>
-                            <input type="checkbox" name="rem_default_single_page" value="yes" <?php checked($default_layout === 'yes'); ?> />
-                            <?php echo esc_html_e('Do you want to use the default single page layout?', 'real-estate-manager'); ?>
-                        </label>
-                    </td>
-                </tr>
+                    <tr valign="top">
+                        <th scope="row"><?php echo esc_html_e('Default Layout', 'real-estate-manager'); ?></th>
+                        <td>
+                            <?php
+                            $default_layout = get_option('rem_default_single_page', 'no'); // default "no"
+                            ?>
+                            <label>
+                                <input type="checkbox" name="rem_default_single_page" value="yes" <?php checked($default_layout === 'yes'); ?> />
+                                <?php echo esc_html_e('Do you want to use the default single page layout?', 'real-estate-manager'); ?>
+                            </label>
+                        </td>
+                    </tr>
 
-            </table>
-            <?php submit_button(); ?>
-        </form>
-        <p>
-            <?php echo esc_html_e('Use this Shortcode For Emi Calculator', 'real-estate-manager'); ?>
-            <code id="emi-shortcode"><?php echo esc_html_e('[emi_calculator]', 'real-estate-manager'); ?></code>
-            <button id="copy-btn"><?php echo esc_html_e('Copy', 'real-estate-manager'); ?></button>
-        </p>
+                </table>
+                <?php submit_button('Save'); ?>
+            </form>
+            <p class="rem-shortcode-box">
+                <?php echo esc_html_e('Use this Shortcode For Emi Calculator', 'real-estate-manager'); ?>
+                <code id="emi-shortcode"><?php echo esc_html('[emi_calculator]'); ?></code>
+                <button id="copy-btn"><?php echo esc_html_e('Copy', 'real-estate-manager'); ?></button>
+            </p>
+        </div>
     </div>
     <script>
         document.getElementById("copy-btn").addEventListener("click", function () {
@@ -134,7 +140,7 @@ add_action('admin_init', function () {
     ];
 
     foreach ($options as $option) {
-        register_setting('rem_options_group', $option);
+        register_setting('rem_options_group', $option, ['sanitize_callback' => 'sanitize_text_field']);
     }
 });
 
@@ -205,7 +211,7 @@ add_action('manage_property_posts_custom_column', function ($column, $post_id) {
     if ($column === 'featured') {
         $is_featured = get_post_meta($post_id, 'rem_featured', true);
         $icon = $is_featured ? '⭐' : '☆';
-        echo '<a href="#" class="toggle-featured" data-id="' . esc_attr($post_id) . '">' . $icon . '</a>';
+        echo '<a href="#" class="toggle-featured" data-id="' . esc_attr($post_id) . '">' . esc_html($icon) . '</a>';
     }
 }, 10, 2);
 
@@ -317,10 +323,17 @@ add_action('restrict_manage_posts', function () {
             continue;
         }
 
-        $selected = isset($_GET[$taxonomy]) ? sanitize_text_field($_GET[$taxonomy]) : '';
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+        if (isset($_GET[$taxonomy])) {
+            // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+            $selected = sanitize_text_field(wp_unslash($_GET[$taxonomy]));
+        } else {
+            $selected = '';
+        }
 
         wp_dropdown_categories([
-            'show_option_all' => sprintf(__('All %s', 'textdomain'), get_taxonomy($taxonomy)->labels->name),
+            /* translators: %s: Taxonomy Label */
+            'show_option_all' => sprintf(__('All %s', 'real-estate-manager'), get_taxonomy($taxonomy)->labels->name),
             'taxonomy' => $taxonomy,
             'name' => $taxonomy,
             'orderby' => 'name',
@@ -353,11 +366,13 @@ add_action('pre_get_posts', function ($query) {
     $tax_query = [];
 
     foreach ($taxonomies as $taxonomy) {
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended
         if (!empty($_GET[$taxonomy]) && $_GET[$taxonomy] !== '0') {
             $tax_query[] = [
                 'taxonomy' => $taxonomy,
                 'field' => 'slug', // ✅ match by slug
-                'terms' => sanitize_text_field($_GET[$taxonomy]),
+                // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+                'terms' => sanitize_text_field(wp_unslash($_GET[$taxonomy])),
             ];
         }
     }
@@ -385,8 +400,8 @@ add_filter('manage_property_posts_columns', function ($columns) {
         $new[$key] = $label;
 
         if ($key === 'title') {
-            $new['property_type'] = __('Property Type', 'textdomain');
-            $new['property_status'] = __('Property Status', 'textdomain');
+            $new['property_type'] = __('Property Type', 'real-estate-manager');
+            $new['property_status'] = __('Property Status', 'real-estate-manager');
         }
     }
 
@@ -403,7 +418,7 @@ add_action('manage_property_posts_custom_column', function ($column, $post_id) {
                 $url = add_query_arg(['post_type' => 'property', 'property_type' => $term->slug], 'edit.php');
                 $links[] = '<a href="' . esc_url($url) . '">' . esc_html($term->name) . '</a>';
             }
-            echo implode(', ', $links);
+            echo implode(', ', array_map('wp_kses_post', $links));
         } else {
             echo '—';
         }
@@ -417,7 +432,7 @@ add_action('manage_property_posts_custom_column', function ($column, $post_id) {
                 $url = add_query_arg(['post_type' => 'property', 'property_status' => $term->slug], 'edit.php');
                 $links[] = '<a href="' . esc_url($url) . '">' . esc_html($term->name) . '</a>';
             }
-            echo implode(', ', $links);
+            echo implode(', ', array_map('wp_kses_post', $links));
         } else {
             echo '—';
         }
@@ -434,5 +449,5 @@ add_filter('manage_edit-property_sortable_columns', function ($columns) {
 
 function rem_icon_url($icon)
 {
-    return REM_PLUGIN_URL . 'assets/icon/' . $icon;
+    return esc_url(REM_PLUGIN_URL . 'assets/icon/' . $icon);
 }
