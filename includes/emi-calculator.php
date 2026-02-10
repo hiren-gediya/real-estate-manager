@@ -1,4 +1,7 @@
 <?php
+if (!defined('ABSPATH')) {
+    exit;
+}
 // EMI Calculator Shortcode
 function emi_calculator_shortcode()
 {
@@ -9,8 +12,8 @@ function emi_calculator_shortcode()
         <form id="emi-form" class="emi-form">
             <div class="emi-field">
                 <label for="principal-input"><?php esc_html_e('Principal Amount:', 'real-estate-manager'); ?></label>
-                <input type="number" id="principal-input" name="principal-input" step="1000" min="10000" max="10000000"
-                    required placeholder="Enter principal amount">
+                <input type="number" id="principal-input" name="principal-input" step="" min="" max="10000000" required
+                    placeholder="Enter principal amount">
             </div>
 
             <div class="emi-field">
@@ -33,7 +36,8 @@ function emi_calculator_shortcode()
             <div class="emi-field">
                 <label for="calc-type"><?php esc_html_e('Calculation Type:', 'real-estate-manager'); ?></label>
                 <select id="calc-type" name="calc-type">
-                    <option value="compound" selected><?php esc_html_e('Compound Interest (EMI)', 'real-estate-manager'); ?></option>
+                    <option value="compound" selected><?php esc_html_e('Compound Interest (EMI)', 'real-estate-manager'); ?>
+                    </option>
                     <option value="simple"><?php esc_html_e('Simple Interest', 'real-estate-manager'); ?></option>
                 </select>
             </div>

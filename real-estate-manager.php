@@ -4,7 +4,8 @@ Plugin Name: Real Estate Manager
 Description: A plugin for managing properties, agents, and real estate listings.
 Version: 1.0
 Author: Hiren Gediya
-text-domain: real-estate-manager
+Text Domain: real-estate-manager
+License: GPLv2 or later
 */
 
 if (!defined('ABSPATH'))
@@ -19,22 +20,24 @@ define('REM_PLUGIN_PATH', plugin_dir_path(__FILE__));
 function rem_admin_enqueue_scripts($hook)
 {
     // General admin styles and scripts
-    wp_enqueue_style('rem-admin-css', plugin_dir_url(__FILE__) . 'assets/css/admin.css', [], '1.0');
-    wp_enqueue_style('bootstrap-css', 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css', [], '5.3.3');
-    wp_enqueue_script('bootstrap-js', 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js', ['jquery'], '5.3.3', true);
+    $screen = get_current_screen();
+    if ($screen && $screen->post_type === 'property' || $screen->post_type === 'agent') {
+        wp_enqueue_style('rem-admin-css', plugin_dir_url(__FILE__) . 'assets/css/admin.css', [], '1.0');
 
-    // Scripts for post edit screens
-    if ('post.php' === $hook || 'post-new.php' === $hook) {
+        wp_enqueue_style('bootstrap-css', plugin_dir_url(__FILE__) . 'assets/vendors/bootstrap/bootstrap.min.css', [], '5.3.3');
+        wp_enqueue_script('bootstrap-js', plugin_dir_url(__FILE__) . 'assets/vendors/bootstrap/bootstrap.bundle.min.js', ['jquery'], '5.3.3', true);
+
+        // Scripts for post edit screens
         wp_enqueue_media();
         wp_enqueue_script('rem-admin-gallery', plugin_dir_url(__FILE__) . 'assets/js/admin-gallery.js', ['jquery'], '1.0', true);
-    }
 
-    // Scripts for the featured property toggle
-    wp_enqueue_script('property-featured', plugin_dir_url(__FILE__) . 'assets/js/property-featured.js', ['jquery'], '1.0', true);
-    wp_localize_script('property-featured', 'propertyFeatured', [
-        'ajax_url' => admin_url('admin-ajax.php'),
-        'nonce' => wp_create_nonce('toggle_featured_nonce')
-    ]);
+        // Scripts for the featured property toggle
+        wp_enqueue_script('property-featured', plugin_dir_url(__FILE__) . 'assets/js/property-featured.js', ['jquery'], '1.0', true);
+        wp_localize_script('property-featured', 'propertyFeatured', [
+            'ajax_url' => admin_url('admin-ajax.php'),
+            'nonce' => wp_create_nonce('toggle_featured_nonce')
+        ]);
+    }
 
     // Scripts for a specific plugin page
     if ('property_page_real-estate-manager' === $hook) {
@@ -55,7 +58,7 @@ function rem_toggle_featured_property()
         wp_send_json_error('Permission denied.', 403);
     }
 
-    $post_id = intval($_POST['post_id']);
+    $post_id = intval(wp_unslash($_POST['post_id']));
     $is_featured = get_post_meta($post_id, 'rem_featured', true);
 
     if ($is_featured) {
@@ -73,7 +76,7 @@ add_action('wp_ajax_toggle_featured', 'rem_toggle_featured_property');
  */
 function rem_public_enqueue_scripts()
 {
-    wp_enqueue_script('chart-js', 'https://cdn.jsdelivr.net/npm/chart.js', array(), '3.9.1', true);
+    wp_enqueue_script('chart-js', plugin_dir_url(__FILE__) . 'assets/vendors/chartjs/chart.min.js', array(), '3.9.1', true);
     wp_enqueue_style('emi-calculator-css', plugin_dir_url(__FILE__) . 'assets/css/emi-calculator.css', array(), '1.0');
 }
 add_action('wp_enqueue_scripts', 'rem_public_enqueue_scripts');
@@ -132,16 +135,16 @@ if ($default_layout == 'yes') {
         );
         wp_enqueue_style(
             'glightbox-style',
-            'https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css',
+            plugin_dir_url(__FILE__) . 'assets/vendors/glightbox/glightbox.min.css',
             [],
-            null
+            '3.1.0'
         );
 
         wp_enqueue_script(
             'glightbox-script',
-            'https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js',
+            plugin_dir_url(__FILE__) . 'assets/vendors/glightbox/glightbox.min.js',
             [],
-            null,
+            '3.1.0',
             true
         );
     }

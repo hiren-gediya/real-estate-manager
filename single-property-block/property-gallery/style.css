@@ -37,10 +37,10 @@
   padding: 2.5rem 0;
 }
 
-/* .property-gallery .container  .row{
-  width: 1640px;
+.property-gallery .container .row {
+  width: 1650px;
   padding: 0 140px;
-} */
+}
 
 @media (min-width: 769px) {
   .property-gallery {

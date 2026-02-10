@@ -1,4 +1,7 @@
 <?php
+if (!defined('ABSPATH')) {
+	exit;
+}
 $id = get_the_ID();
 
 // Fetch only the post meta keys we need for better performance.
@@ -47,13 +50,13 @@ function rem_render_meta_list($title, $items)
 	echo '</div>';
 }
 ?>
-<section <?php echo $anchor; ?> class="property-details dark-bg" data-property-details>
+<section <?php echo esc_attr($anchor ?? ''); ?> class="property-details dark-bg" data-property-details>
 	<div class="container">
 		<div class="row">
 			<?php if (!empty($headings)) { ?>
 				<div class="col-md-5 col-12">
 					<div class="property-details--title">
-						<?php foreach ($headings as $data) : ?>
+						<?php foreach ($headings as $data): ?>
 							<h2><?php echo esc_html($data); ?></h2>
 						<?php endforeach; ?>
 					</div>
@@ -62,7 +65,7 @@ function rem_render_meta_list($title, $items)
 			<?php if (!empty($content_without_headings) || !empty($property_meta['rem_amenities']) || !empty($property_meta['rem_locations']) || !empty($property_meta['rem_highlights'])) { ?>
 				<div class="col-md-7 col-12">
 					<div class="property-details--content">
-						<?php echo $content_without_headings; ?>
+						<?php echo wp_kses_post($content_without_headings); ?>
 					</div>
 					<div class="property-details--lists">
 						<?php
@@ -83,36 +86,36 @@ function rem_render_meta_list($title, $items)
 						// Define the feature groups with labels
 						$groups = [
 							'Internal' => [
-								'property_broadband'          => 'Broadband',
-								'property_built_in_robes'     => 'Built In Robes',
-								'property_dishwasher'         => 'Dishwasher',
-								'property_floor_boards'       => 'Floor Boards',
-								'property_gym'                => 'Gym',
-								'property_intercom'           => 'Intercom',
-								'property_pay_tv'             => 'Pay TV',
-								'property_remote_garage'      => 'Remote Garage',
-								'property_rumpus_room'        => 'Rumpus Room',
-								'property_secure_parking'     => 'Secure Parking',
-								'property_spa'                => 'Spa',
-								'property_study'              => 'Study',
-								'property_vacuum_system'      => 'Vacuum System',
-								'property_workshop'           => 'Workshop',
+								'property_broadband' => 'Broadband',
+								'property_built_in_robes' => 'Built In Robes',
+								'property_dishwasher' => 'Dishwasher',
+								'property_floor_boards' => 'Floor Boards',
+								'property_gym' => 'Gym',
+								'property_intercom' => 'Intercom',
+								'property_pay_tv' => 'Pay TV',
+								'property_remote_garage' => 'Remote Garage',
+								'property_rumpus_room' => 'Rumpus Room',
+								'property_secure_parking' => 'Secure Parking',
+								'property_spa' => 'Spa',
+								'property_study' => 'Study',
+								'property_vacuum_system' => 'Vacuum System',
+								'property_workshop' => 'Workshop',
 							],
 							'External' => [
-								'property_balcony'            => 'Balcony',
-								'property_courtyard'          => 'Courtyard',
-								'property_deck'               => 'Deck',
+								'property_balcony' => 'Balcony',
+								'property_courtyard' => 'Courtyard',
+								'property_deck' => 'Deck',
 								'property_outdoor_entertaining' => 'Outdoor Entertaining',
-								'property_shed'               => 'Shed',
-								'property_tennis_court'       => 'Tennis Court',
+								'property_shed' => 'Shed',
+								'property_tennis_court' => 'Tennis Court',
 							],
 							'Heating & Cooling' => [
-								'property_ducted_cooling'     => 'Ducted Cooling',
-								'property_ducted_heating'     => 'Ducted Heating',
+								'property_ducted_cooling' => 'Ducted Cooling',
+								'property_ducted_heating' => 'Ducted Heating',
 								'property_evaporative_cooling' => 'Evaporative Cooling',
-								'property_gas_heating'        => 'Gas Heating',
-								'property_hydronic_heating'   => 'Hydronic Heating',
-								'property_open_fire_place'    => 'Open Fire Place',
+								'property_gas_heating' => 'Gas Heating',
+								'property_hydronic_heating' => 'Hydronic Heating',
+								'property_open_fire_place' => 'Open Fire Place',
 								'property_reverse_cycle_aircon' => 'Reverse Cycle Aircon',
 								'property_split_system_aircon' => 'Split System Aircon',
 								'property_split_system_heating' => 'Split System Heating',
